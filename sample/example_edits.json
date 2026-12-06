@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "tags": {
+    "update": {
+      "tg-1-c248538f8e07": {
+        "tag": "V-201",
+        "description": "高圧セパレータ（デモ）。液面計 LIC-1003 の点検対象。",
+        "memo": "デモ用メモ: 次回定修時に液面計と安全弁を確認"
+      }
+    },
+    "delete": [],
+    "add": [
+      {
+        "id": "tg-demo-manual-1",
+        "page": 1,
+        "tag": "ZR-9001",
+        "kind": "equipment",
+        "prefix": "ZR",
+        "typeId": "unclassified",
+        "typeLabel": "位置記録計",
+        "typeGroup": "計装",
+        "groupId": "g-7fcf9367",
+        "color": "#7c3aed",
+        "description": "手動追加のデモタグ（位置記録計）",
+        "memo": "",
+        "x": 640,
+        "y": 235,
+        "bbox": [640, 225, 700, 237],
+        "size": 9,
+        "source": "manual"
+      }
+    ]
+  },
+  "notes": [
+    {
+      "id": "nt-demo-1",
+      "page": 1,
+      "x": 610,
+      "y": 255,
+      "text": "デモ付箋: 次回定修で PSV-2001 を点検する",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "nt-demo-2",
+      "page": 2,
+      "x": 600,
+      "y": 300,
+      "text": "デモ付箋: LIC-2002 の指示値を確認",
+      "color": "#3b82f6"
+    }
+  ],
+  "pipes": {
+    "memo": {
+      "pp-1-2": "デモ配管メモ: 6\"-P-101-A1A の保温材を確認"
+    }
+  },
+  "preferences": {
+    "hiddenPipeLayers": [],
+    "hiddenTagGroups": [],
+    "scope": "all"
+  }
+}

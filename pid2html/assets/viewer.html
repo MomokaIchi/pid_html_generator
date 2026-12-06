@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="pid2html offline converter">
+<title>__TITLE__</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="sidebar-toggle" id="sidebarToggle" title="サイドバー" aria-label="サイドバーを開閉">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20V6l5 3 3-5 3 5 5-3v14"/><path d="M4 20h16"/><circle cx="9" cy="14" r="1.4"/><path d="M12 14h7"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-title" id="docTitle">__TITLE__</div>
+      <div class="brand-sub" id="docSub">オフライン P&amp;ID ビューア</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tool-group" aria-label="ページ">
+      <button class="tool-btn" id="prevPage" title="前のページ (←)" aria-label="前のページ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <input class="page-input" id="pageInput" inputmode="numeric" aria-label="ページ番号" value="1">
+      <span class="page-total">/ <span id="pageTotal">1</span></span>
+      <button class="tool-btn" id="nextPage" title="次のページ (→)" aria-label="次のページ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="tool-group" aria-label="ズーム">
+      <button class="tool-btn" id="zoomOut" title="縮小 (-)" aria-label="縮小">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="tool-btn zoom-label" id="zoomLabel" title="全体表示 (0)">100%</button>
+      <button class="tool-btn" id="zoomIn" title="拡大 (+)" aria-label="拡大">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="tool-btn" id="fitBtn" title="全体表示 (0)" aria-label="全体表示">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      </button>
+    </div>
+
+    <div class="search-wrap" id="pageSearchWrap">
+      <input class="search-input" id="pageSearch" placeholder="このページのタグを検索…" autocomplete="off" aria-label="このページのタグを検索">
+      <button class="search-clear" id="pageSearchClear" aria-label="クリア" hidden>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="search-results" id="pageSearchResults" hidden></div>
+    </div>
+
+    <div class="tool-group" aria-label="編集">
+      <button class="tool-btn" id="editToggle" title="編集モード (E)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span class="label">編集</span>
+      </button>
+      <button class="tool-btn" id="addTagBtn" title="タグを追加">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="label">タグ</span>
+      </button>
+      <button class="tool-btn" id="noteBtn" title="付箋を追加 (N)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8l6-6V5a2 2 0 0 0-2-2Z"/><path d="M14 21v-6h6"/></svg>
+        <span class="label">付箋</span>
+      </button>
+    </div>
+
+    <details class="menu" id="dataMenu">
+      <summary class="tool-btn" title="修正データ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        <span class="label">データ</span>
+      </summary>
+      <div class="menu-pop">
+        <button class="menu-item" id="exportEdits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          修正・コメントを書き出す
+        </button>
+        <button class="menu-item" id="importEdits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg>
+          修正データを読み込む
+        </button>
+        <button class="menu-item danger" id="resetEdits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          ローカル修正をリセット
+        </button>
+        <div class="menu-hint">修正とコメントはブラウザ内に自動保存されます。別データとして書き出すと、再生成後の HTML にも読み込めます。</div>
+        <button class="menu-item" id="helpBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
+          ショートカット・使い方
+        </button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <section class="panel">
+      <div class="side-search">
+        <input class="search-input" id="tagSearch" placeholder="タグ名で検索…" autocomplete="off" aria-label="タグ名で検索">
+        <div class="scope-row" role="group" aria-label="検索範囲">
+          <button class="chip-toggle active" data-scope="all">全体</button>
+          <button class="chip-toggle" data-scope="page">このページ</button>
+        </div>
+      </div>
+      <div class="panel-head">
+        <span class="panel-title">タグ一覧</span>
+        <span class="panel-count" id="tagCount">0</span>
+      </div>
+      <div class="tag-list" id="tagList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">レイヤー</span>
+        <button class="tool-btn" id="showAllLayers" title="全レイヤーを表示" style="margin-left:auto;height:26px;font-size:11px;padding:0 7px">すべて表示</button>
+      </div>
+      <div id="layerPanel"></div>
+    </section>
+
+    <section class="panel">
+      <details open id="legendDetails">
+        <summary class="panel-head" style="cursor:pointer;list-style:none">
+          <span class="panel-title">レジェンド</span>
+          <span class="panel-count" id="legendCount"></span>
+        </summary>
+        <div class="legend-body" id="legendPanel"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">付箋・コメント</span>
+        <span class="panel-count" id="noteCount">0</span>
+      </div>
+      <div class="note-list" id="noteList"></div>
+    </section>
+  </aside>
+
+  <main class="viewport" id="viewport" aria-label="図面ビューア">
+    <div class="stage" id="stage"></div>
+    <div class="view-badge" id="viewBadge">
+      <span>P.<strong id="badgePage">1</strong> / <span id="badgeTotal">1</span></span>
+      <span class="dot"></span>
+      <span><strong id="badgeZoom">100%</strong></span>
+      <span class="dot"></span>
+      <span id="badgeInfo">タグ 0 件</span>
+    </div>
+    <div class="zoom-fab" aria-label="ズーム操作">
+      <button id="fabZoomIn" title="拡大" aria-label="拡大">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="fabZoomOut" title="縮小" aria-label="縮小">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+      </button>
+      <button id="fabFit" title="全体表示" aria-label="全体表示">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      </button>
+    </div>
+  </main>
+</div>
+
+<aside class="detail-popup" id="detailPopup" hidden aria-live="polite"></aside>
+<div id="modalRoot"></div>
+<div class="note-tooltip" id="noteTooltip" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:999;background:#fff;padding:40px;font-family:sans-serif">
+    このビューアを利用するには JavaScript を有効にしてください。図面データはこの HTML 内に埋め込まれており、外部通信は行いません。
+  </div>
+</noscript>
+
+<div id="pageTemplates">__PAGES__</div>
+
+<script id="pid-data" type="application/json">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>
